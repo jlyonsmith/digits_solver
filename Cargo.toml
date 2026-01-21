@@ -1,0 +1,9 @@
+[package]
+name = "solve_digits"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+itertools = "0.14.0"
+clap = { version = "4.0", features = ["derive"] }
+anyhow = "1.0.100"
