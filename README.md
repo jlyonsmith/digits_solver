@@ -1,4 +1,4 @@
-# Solution Finder Digits Puzzle
+# NYT Digits Puzzle Solution Finder
 
 In a moment of frustration at not being able to solve the [NYT Digits](https://nytdigits.org) puzzle one day I wrote a program to find all the solutions.  I was immediately humbled by how many solutions exist for most of the puzzles.
 
