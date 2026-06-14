@@ -37,9 +37,9 @@ fn main() -> anyhow::Result<()> {
     search(args.target_num, &args.numbers, &mut stack, &mut solutions);
 
     if solutions.is_empty() {
-        println!("No solutions found.");
+        println!("No solutions found!");
     } else {
-        println!("Solutions found:");
+        println!("Solutions found: {}", solutions.len());
         for (i, stack) in solutions.iter().enumerate() {
             println!("Solution {}:", i + 1);
 
