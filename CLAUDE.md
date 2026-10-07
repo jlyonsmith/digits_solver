@@ -13,7 +13,7 @@ cargo build                                            # library only
 cargo run --features cli -- <target> <n1> <n2> <n3> <n4> <n5> <n6>   # e.g. cargo run --features cli -- 431 2 7 8 12 13 21
 cargo clippy --features cli
 cargo fmt
-cargo test                                            # no tests exist yet
+cargo test                                             # integration tests in tests/search.rs
 ```
 
 The binary and its `clap`/`anyhow` dependencies sit behind the `cli` feature, which is off by default. A plain `cargo build` builds only the library, with `itertools` as its sole dependency.
