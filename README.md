@@ -7,7 +7,7 @@ My solution involves a depth first search of all the possible equations, truncat
 Example:
 
 ```bash
-cargo run -- 431 2 7 8 12 13 21
+cargo run --features cli -- 431 2 7 8 12 13 21
 Solution 1:
 2 + 13 = 15
 15 + 21 = 36
