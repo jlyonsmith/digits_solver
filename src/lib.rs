@@ -1,13 +1,47 @@
 use itertools::Itertools;
 
+/// An arithmetic operation applied to a pair of numbers in a solution step.
 #[derive(Debug, Clone, Copy)]
 pub enum Op {
+    /// Addition, `a + b`.
     Add,
+    /// Subtraction, `a - b`. Only used when the result is positive.
     Sub,
+    /// Multiplication, `a * b`.
     Mul,
+    /// Division, `a / b`. Only used when `b` divides `a` exactly.
     Div,
 }
 
+/// Finds every way to reach `target` by combining `numbers` with [`Op`]s,
+/// following the NYT Digits rules.
+///
+/// Each solution is a list of `(a, op, b)` steps. A step takes two available
+/// numbers and replaces them with the result, which later steps can use.
+/// Subtraction must give a positive result and division must be exact.
+/// A solution ends as soon as a step produces `target`, so it may not use
+/// every number.
+///
+/// Solutions are appended to `solutions`. `stack` holds the steps of the path
+/// being explored and is used as scratch space; pass an empty `Vec`, and it
+/// will be empty again when `search` returns.
+///
+/// Solutions are not deduplicated: the same steps done in a different order
+/// are reported separately.
+///
+/// # Examples
+///
+/// ```
+/// use solve_digits::{Op, search};
+///
+/// let mut stack = Vec::new();
+/// let mut solutions = Vec::new();
+///
+/// search(5, &[2, 3], &mut stack, &mut solutions);
+///
+/// assert_eq!(solutions.len(), 1);
+/// assert!(matches!(solutions[0][..], [(2, Op::Add, 3)]));
+/// ```
 pub fn search(
     target: i32,
     numbers: &[i32],
